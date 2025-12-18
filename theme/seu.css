@@ -1,0 +1,720 @@
+/* @theme seu */
+/* SEU Marp Theme v4.0 - 全面优化版 */
+
+@charset "UTF-8";
+@import 'uncover';
+
+:root {
+  /* ===== SEU标准颜色 ===== */
+  --seu-green: rgb(88, 117, 88);      /* 标准绿色 */
+  --seu-green-light: rgba(88, 117, 88, 0.08);
+  --seu-green-medium: rgba(88, 117, 88, 0.15);
+  --seu-green-dark: rgb(61, 81, 61);
+  
+  --seu-yellow: rgb(253, 208, 0);     /* 标准黄色 */
+  --seu-yellow-light: rgba(253, 208, 0, 0.08);
+  --seu-yellow-medium: rgba(253, 208, 0, 0.15);
+  --seu-yellow-dark: rgb(223, 183, 0);
+  
+  --seu-black: rgb(35, 24, 21);       /* 标准黑色 */
+  --seu-gray-dark: #333333;           /* 深灰正文 */
+  --seu-gray: #555555;                /* 正文灰色 */
+  --seu-light-gray: #777777;          /* 辅助灰色 */
+  
+  /* ===== 字体设置 ===== */
+  font-size: 23px;  /* 减小基础字号，减少溢出 */
+  text-align: left;
+  font-family: "Microsoft YaHei", "SimHei", "PingFang SC", Arial, Helvetica, sans-serif;
+  position: relative;
+  color: var(--seu-gray-dark);
+  background-color: #ffffff;
+  line-height: 1.5;  /* 减小行高，增加内容密度 */
+  
+  /* ===== 防止溢出设置 ===== */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* ===== 页面容器优化 ===== */
+section {
+  padding: 30px 50px 80px 50px;  /* 增加底部padding，避免被页脚遮挡 */
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;  /* 防止内容溢出 */
+}
+
+/* ===== 标题样式优化 ===== */
+a, h1, h2, h3 {
+  color: var(--seu-green);
+}
+
+h1 {
+  padding: 0;
+  font-size: 52px;  /* 减小标题大小 */
+  font-weight: bold;
+  margin: 20px 0 15px 0;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+h2 {
+  margin: 18px 0 12px 0;
+  font-size: 40px;  /* 减小标题大小 */
+  font-weight: bold;
+  color: var(--seu-green-dark);
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+h3 {
+  font-size: 28px;  /* 减小标题大小 */
+  text-align: left;
+  margin-top: 15px;
+  margin-bottom: 10px;
+  position: relative;
+  padding-left: 18px;
+  color: var(--seu-green);
+  font-weight: bold;
+  word-break: break-word;
+}
+
+h3::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 24px;
+  background-color: var(--seu-yellow);
+  border-radius: 2px;
+}
+
+h4 {
+  font-size: 24px;
+  color: var(--seu-gray);
+  margin: 12px 0 8px 0;
+  font-weight: bold;
+}
+
+h5 {
+  color: var(--seu-gray);
+  padding: 0;
+  margin: 8px 0;
+  font-weight: 400;
+  font-size: 21px;
+}
+
+h6 {
+  color: var(--seu-gray);
+  font-weight: 400;
+  margin: 0 0 8px;
+  font-style: oblique;
+  font-size: 19px;
+}
+
+/* ===== 页眉样式 ===== */
+:root header {
+  left: 0;
+  top: 0;
+  padding: 12px 0 12px 35px;
+  width: 100%;
+  background: linear-gradient(135deg, var(--seu-green) 0%, var(--seu-green-dark) 100%);
+  text-align: left;
+  color: white;
+  font-size: 24px;
+  text-shadow: none;
+  height: 70px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+}
+
+:root header::after {
+  content: '';
+  height: 45px;
+  width: 220px;
+  position: absolute;
+  right: 50px;
+  top: 12px;
+  background-image: url("images/seu_logo.png");
+  background-position: right center;
+  background-repeat: no-repeat;
+  background-size: auto 100%;
+  filter: brightness(0) invert(1);
+  opacity: 1;
+}
+
+/* ===== 页脚样式 ===== */
+:root footer {
+  color: var(--seu-light-gray);
+  bottom: 5px;
+  font-size: 16px;
+  text-align: center;
+  width: 100%;
+  padding: 5px 0;
+  background: linear-gradient(135deg, var(--seu-yellow-light) 0%, transparent 100%);
+  z-index: 10;  /* 确保页脚在最上层 */
+}
+
+:root footer a {
+  color: var(--seu-light-gray);
+  transition: all 0.3s;
+  text-decoration: none;
+}
+
+:root footer a:hover {
+  color: var(--seu-green);
+  text-decoration: underline;
+}
+
+/* ===== 页码样式 ===== */
+:root::after {
+  font-size: 18px;
+  font-weight: bold;
+  background: linear-gradient(-45deg, var(--seu-green) 44%, var(--seu-yellow) 44%, var(--seu-yellow-medium) 48%, transparent 48%);
+  text-shadow: none;
+  color: white;
+  padding: 20px 10px 8px 20px;
+  text-align: right;
+  bottom: 0;
+  right: 0;
+  z-index: 10;  /* 确保页码在最上层 */
+}
+
+/* ===== 表格样式优化 ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 20px 0;  /* 增加底部margin */
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 0.9em;  /* 表格字体稍小 */
+}
+
+table thead {
+  background-color: var(--seu-green);
+  color: white;
+  line-height: 40px;
+  font-weight: bold;
+  font-size: 0.95em;
+}
+
+table tbody tr {
+  background-color: transparent;
+  color: var(--seu-gray);
+}
+
+table tbody tr:nth-of-type(2n) {
+  background-color: var(--seu-green-light);
+}
+
+table>tbody>tr:not(:last-child)>td {
+  min-width: 120px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+th, td {
+  padding: 8px 10px;  /* 减小padding */
+  text-align: left;
+  border: 1px solid #e0e0e0;
+  line-height: 1.3;  /* 减小行高 */
+  font-size: 0.95em;  /* 稍微减小字体 */
+}
+
+/* ===== 代码块样式优化 ===== */
+code {
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: "Consolas", "Monaco", monospace;
+  font-size: 0.85em;
+  border: 1px solid #e0e0e0;
+  line-height: 1.4;
+}
+
+pre {
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  padding: 15px;
+  overflow-x: auto;
+  border-left: 4px solid var(--seu-green);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  margin: 15px 0;
+  font-family: "Consolas", "Monaco", monospace;
+  font-size: 0.85em;
+  line-height: 1.4;
+  max-width: 100%;
+}
+
+/* ===== 列表样式优化 ===== */
+ul, ol {
+  margin-left: 30px;
+  margin-bottom: 15px;
+}
+
+li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+ul li::before {
+  content: '•';
+  color: var(--seu-yellow);
+  font-weight: bold;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+  font-size: 1.2em;
+}
+
+ol {
+  counter-reset: list-counter;
+}
+
+ol li {
+  counter-increment: list-counter;
+}
+
+ol li::before {
+  content: counter(list-counter) '.';
+  color: var(--seu-green);
+  font-weight: bold;
+  display: inline-block;
+  width: 1.8em;
+  margin-left: -2.2em;
+  text-align: right;
+}
+
+/* ===== 链接样式 ===== */
+a {
+  color: var(--seu-green);
+  text-decoration: none;
+  border-bottom: 1px solid var(--seu-yellow-light);
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: var(--seu-green-dark);
+  border-bottom: 1px solid var(--seu-yellow);
+  background-color: var(--seu-yellow-light);
+}
+
+/* ===== 引用块样式优化 ===== */
+blockquote {
+  border-left: 4px solid var(--seu-yellow);
+  padding-left: 20px;
+  margin-left: 0;
+  color: var(--seu-gray);
+  font-style: italic;
+  background-color: var(--seu-yellow-light);
+  padding: 15px;
+  border-radius: 0 6px 6px 0;
+  margin: 15px 0;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+/* ===== 图片样式 ===== */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin: 8px 0;
+}
+
+/* ===== 特殊页面类型优化 ===== */
+
+/* 首页 */
+:root.homePage {
+  text-align: center;
+  justify-content: flex-start;
+  background: linear-gradient(135deg, var(--seu-green) 0%, var(--seu-green-dark) 100%);
+  color: white;
+  padding: 80px 0 0 0;
+}
+
+:root.homePage::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("./images/seu_background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: brightness(0.7) contrast(1.2);
+  z-index: -1;
+  opacity: 0.25;
+}
+
+:root.homePage h1 {
+  color: white;
+  background: rgba(88, 117, 88, 0.85);
+  line-height: 1.4;
+  padding: 25px;
+  border-radius: 8px;
+  margin: 40px auto;
+  max-width: 85%;
+  font-size: 56px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+:root.homePage h2 {
+  color: var(--seu-yellow);
+  font-size: 40px;
+  margin-top: 25px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* 目录页 */
+:root.contents {
+  text-align: center;
+  color: white;
+  padding: 0 0 0 35%;
+  background-color: var(--seu-green);
+}
+
+:root.contents::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 35%;
+  height: 108%;
+  background-image: url("./images/seu_title.png");
+  background-size: auto 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: -1;
+  border-radius: 0 50% 50% 0;
+  opacity: 0.7;
+  border: 8px solid var(--seu-green-dark);
+  border-width: 8px 40px 40px 8px;
+  box-shadow: rgba(88, 117, 88, 0.25) 4px 0px 15px 4px;
+  filter: brightness(1.1);
+}
+
+:root.contents h2 {
+  color: white;
+  position: relative;
+  margin-bottom: 30px;
+  font-size: 48px;
+}
+
+:root.contents h2::before {
+  content: '目录';
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 48px;
+  opacity: 0.15;
+  z-index: 1;
+}
+
+:root.contents ul {
+  font-size: 24px;
+  text-align: left;
+  margin-left: 15px;
+}
+
+:root.contents ul li {
+  color: white;
+  line-height: 40px;
+  list-style: none;
+  position: relative;
+  margin-bottom: 12px;
+}
+
+:root.contents ul li strong {
+  font-size: 32px;
+  line-height: 40px;
+  background-image: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.25));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 1px 1px 15px rgba(0, 0, 0, 0.08);
+  vertical-align: middle;
+  margin-right: 15px;
+}
+
+/* 内容页 - 简化渐变，提高可读性 */
+:root.contentPage {
+  background: linear-gradient(-10deg, #f8f9fa 0%, #ffffff 100%);
+  padding: 35px;
+}
+
+:root.contentPage h1 {
+  color: var(--seu-green);
+  border-bottom: 3px solid var(--seu-yellow);
+  padding-bottom: 12px;
+}
+
+/* 感谢页 - 高对比度设计 */
+:root.thanksPage {
+  text-align: center;
+  justify-content: flex-end;
+  padding-bottom: 80px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  position: relative;
+  color: var(--seu-green-dark);
+}
+
+:root.thanksPage::before {
+  content: '止于至善';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 100px;
+  opacity: 0.08;
+  color: var(--seu-green);
+  font-weight: bold;
+  z-index: 0;
+}
+
+:root.thanksPage h1 {
+  color: var(--seu-green-dark);
+  position: relative;
+  z-index: 1;
+  font-size: 48px;
+}
+
+:root.thanksPage h2 {
+  color: var(--seu-green);
+  position: relative;
+  z-index: 1;
+  font-size: 32px;
+}
+
+:root.thanksPage p {
+  font-size: 24px;
+  color: var(--seu-gray);
+  position: relative;
+  z-index: 1;
+  max-width: 550px;
+  margin: 15px auto;
+  line-height: 1.5;
+}
+
+/* ===== 分栏布局优化 ===== */
+.columns {
+  display: flex;
+  gap: 25px;
+  margin: 20px 0;
+  align-items: flex-start;
+}
+
+.column {
+  flex: 1;
+  background-color: rgba(255, 255, 255, 0.6);
+  padding: 18px;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+
+/* 支持自定义flex比例 */
+.columns .column[style*="flex"] {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+/* ===== 紧凑内容辅助类 ===== */
+.compact {
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+.more-compact {
+  font-size: 0.85em;
+  line-height: 1.35;
+}
+
+.tight-spacing {
+  line-height: 1.3;
+  margin-bottom: 0.5em;
+}
+
+.dense-content p,
+.dense-content li {
+  margin-bottom: 0.5em;
+  line-height: 1.4;
+}
+
+/* ===== 技术细节紧凑排版优化 ===== */
+:root.compact h3 {
+  font-size: 24px;
+  margin-top: 12px;
+  margin-bottom: 8px;
+  padding-left: 18px;
+}
+
+:root.compact h4 {
+  font-size: 20px;
+  margin-top: 10px;
+  margin-bottom: 6px;
+  padding-left: 15px;
+}
+
+:root.compact ul,
+:root.compact ol {
+  margin-left: 25px;
+  margin-bottom: 10px;
+}
+
+:root.compact li {
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+:root.compact p {
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+/* ===== 分栏图片布局优化 ===== */
+:root.compact .columns {
+  gap: 20px;
+  margin: 15px 0;
+}
+
+:root.compact .column {
+  padding: 15px;
+  font-size: 0.9em;
+  line-height: 1.4;
+}
+
+:root.compact img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  margin: 5px 0;
+}
+
+:root.compact .column img {
+  display: block;
+  margin: 0 auto 8px auto;
+}
+
+:root.compact .column p {
+  font-size: 0.85em;
+  color: var(--seu-gray);
+  text-align: center;
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+/* ===== 响应式调整优化 ===== */
+@media (max-width: 1024px) {
+  :root {
+    font-size: 21px;
+  }
+  
+  section {
+    padding: 25px 40px;
+  }
+  
+  h1 {
+    font-size: 44px;
+  }
+  
+  h2 {
+    font-size: 34px;
+  }
+  
+  h3 {
+    font-size: 24px;
+  }
+  
+  .columns {
+    flex-direction: column;
+    gap: 25px;
+  }
+  
+  :root.contents {
+    padding: 0 0 0 40%;
+  }
+  
+  :root.contents::before {
+    width: 40%;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    font-size: 19px;
+  }
+  
+  section {
+    padding: 20px 30px;
+  }
+  
+  h1 {
+    font-size: 36px;
+  }
+  
+  h2 {
+    font-size: 28px;
+  }
+  
+  h3 {
+    font-size: 20px;
+  }
+  
+  h3::before {
+    width: 5px;
+    height: 20px;
+  }
+  
+  :root header {
+    padding: 8px 0 8px 20px;
+    font-size: 20px;
+    height: 50px;
+  }
+  
+  :root header::after {
+    right: 15px;
+    width: 120px;
+    height: 35px;
+  }
+  
+  :root.contents {
+    padding: 15px;
+  }
+  
+  :root.contents::before {
+    display: none;
+  }
+  
+  :root.contents ul {
+    font-size: 18px;
+  }
+  
+  :root.contents ul li {
+    line-height: 32px;
+  }
+  
+  :root.contents ul li strong {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  
+  :root.thanksPage h1 {
+    font-size: 36px;
+  }
+  
+  :root.thanksPage p {
+    font-size: 20px;
+    max-width: 90%;
+  }
+}

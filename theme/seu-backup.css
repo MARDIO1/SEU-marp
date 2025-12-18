@@ -1,0 +1,533 @@
+/* @theme seu */
+/* SEU Marp Theme - 东南大学Marp幻灯片主题 v2.0 */
+/* 基于东南大学视觉识别系统规范设计 */
+
+@import 'uncover';
+
+:root {
+  /* ===== 东南大学标准颜色 ===== */
+  /* 主色系 */
+  --seu-green: rgb(88, 117, 88);      /* 标准绿色 */
+  --seu-green-light: rgba(88, 117, 88, 0.1);
+  --seu-green-dark: rgb(61, 81, 61);
+  
+  --seu-yellow: rgb(253, 208, 0);     /* 标准黄色 - 经典黄绿配色 */
+  --seu-yellow-light: rgba(253, 208, 0, 0.1);
+  --seu-yellow-dark: rgb(223, 183, 0);
+  
+  /* 辅助色 */
+  --seu-black: rgb(35, 24, 21);       /* 标准黑色 */
+  --seu-orange: rgb(246, 171, 0);     /* 辅助色1 */
+  --seu-blue: rgb(21, 30, 73);        /* 辅助色2 */
+  --seu-gold: rgb(173, 152, 110);     /* 金色 */
+  --seu-silver: rgb(180, 183, 185);   /* 银色 */
+  
+  /* 功能色 */
+  --text-color: var(--seu-black);
+  --text-light: #666666;
+  --background-color: #ffffff;
+  --code-background: #f8f9fa;
+  --border-color: #e0e0e0;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  
+  /* ===== 字体设置 ===== */
+  --font-sans: "Helvetica", "Arial", sans-serif;
+  --font-serif: "Times New Roman", serif;
+  --font-mono: "Consolas", "Monaco", monospace;
+  --font-cjk: "Microsoft YaHei", "SimHei", "PingFang SC", sans-serif;
+  
+  /* ===== 尺寸设置 ===== */
+  --header-height: 70px;
+  --footer-height: 45px;
+  --content-padding: 50px;
+  --sidebar-width: 300px;
+  
+  /* ===== 背景图案 ===== */
+  --pattern-auditorium: url('./resources/graphics/auditorium.svg');
+  --pattern-liuchaosong: url('./resources/graphics/liuchaosong.svg');
+}
+
+/* ===== 基础页面样式 ===== */
+section {
+  font-family: var(--font-sans), var(--font-cjk);
+  font-size: 28px;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  padding: var(--content-padding);
+  padding-top: calc(var(--header-height) + var(--content-padding));
+  padding-bottom: calc(var(--footer-height) + var(--content-padding));
+  position: relative;
+  overflow: hidden;
+}
+
+/* 背景装饰图案 */
+section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 300px;
+  background-image: var(--pattern-auditorium);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: top right;
+  opacity: 0.05;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== 标题样式 ===== */
+h1 {
+  color: var(--seu-green);
+  font-size: 2.8em;
+  font-weight: bold;
+  border-bottom: 4px solid var(--seu-yellow);
+  padding-bottom: 20px;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+h2 {
+  color: var(--seu-green-dark);
+  font-size: 2.0em;
+  font-weight: bold;
+  margin-top: 50px;
+  margin-bottom: 25px;
+  padding-left: 15px;
+  border-left: 5px solid var(--seu-yellow);
+  position: relative;
+  z-index: 1;
+}
+
+h3 {
+  color: var(--seu-green);
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-top: 35px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+h4 {
+  color: var(--seu-blue);
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-top: 25px;
+  margin-bottom: 15px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== 页眉样式 ===== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  background: linear-gradient(135deg, var(--seu-green) 0%, var(--seu-green-dark) 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  z-index: 1000;
+  box-shadow: 0 2px 10px var(--shadow-color);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-logo {
+  height: 45px;
+  width: auto;
+  filter: brightness(0) invert(1); /* 使logo变为白色 */
+}
+
+.header-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+}
+
+.header-right {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+/* ===== 页脚样式 ===== */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--footer-height);
+  background: linear-gradient(135deg, var(--seu-yellow) 0%, var(--seu-yellow-dark) 100%);
+  color: var(--seu-black);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  font-size: 16px;
+  font-weight: 500;
+  z-index: 1000;
+  box-shadow: 0 -2px 10px var(--shadow-color);
+}
+
+.footer-left, .footer-center, .footer-right {
+  flex: 1;
+}
+
+.footer-left {
+  text-align: left;
+}
+
+.footer-center {
+  text-align: center;
+  font-weight: bold;
+}
+
+.footer-right {
+  text-align: right;
+}
+
+/* ===== 内容区域 ===== */
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== 列表样式 ===== */
+ul, ol {
+  margin-left: 40px;
+  margin-bottom: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+li {
+  margin-bottom: 12px;
+  line-height: 1.6;
+  position: relative;
+}
+
+ul li::before {
+  content: '•';
+  color: var(--seu-yellow);
+  font-weight: bold;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
+
+ol {
+  counter-reset: list-counter;
+}
+
+ol li {
+  counter-increment: list-counter;
+}
+
+ol li::before {
+  content: counter(list-counter) '.';
+  color: var(--seu-green);
+  font-weight: bold;
+  display: inline-block;
+  width: 2em;
+  margin-left: -2.5em;
+  text-align: right;
+}
+
+/* ===== 链接样式 ===== */
+a {
+  color: var(--seu-green);
+  text-decoration: none;
+  border-bottom: 2px solid var(--seu-yellow-light);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+a:hover {
+  color: var(--seu-green-dark);
+  border-bottom: 2px solid var(--seu-yellow);
+  background-color: var(--seu-yellow-light);
+}
+
+/* ===== 代码块样式 ===== */
+pre, code {
+  font-family: var(--font-mono);
+  background-color: var(--code-background);
+  border-radius: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+pre {
+  padding: 20px;
+  overflow-x: auto;
+  border-left: 5px solid var(--seu-green);
+  box-shadow: 0 2px 8px var(--shadow-color);
+  margin: 20px 0;
+}
+
+code {
+  padding: 3px 8px;
+  font-size: 0.9em;
+  border: 1px solid var(--border-color);
+}
+
+/* ===== 引用块样式 ===== */
+blockquote {
+  border-left: 5px solid var(--seu-yellow);
+  padding-left: 25px;
+  margin-left: 0;
+  color: var(--text-light);
+  font-style: italic;
+  background-color: var(--seu-yellow-light);
+  padding: 20px;
+  border-radius: 0 8px 8px 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== 表格样式 ===== */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 25px 0;
+  box-shadow: 0 2px 8px var(--shadow-color);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+th, td {
+  border: 1px solid var(--border-color);
+  padding: 12px 15px;
+  text-align: left;
+}
+
+th {
+  background: linear-gradient(135deg, var(--seu-green) 0%, var(--seu-green-dark) 100%);
+  color: white;
+  font-weight: bold;
+}
+
+tr:nth-child(even) {
+  background-color: var(--seu-green-light);
+}
+
+/* ===== 图片样式 ===== */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== 特殊页面类型 ===== */
+
+/* 首页/标题页 */
+section.lead {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 0;
+  background: linear-gradient(135deg, var(--seu-green) 0%, var(--seu-green-dark) 100%);
+  color: white;
+}
+
+section.lead::before {
+  display: none;
+}
+
+section.lead h1 {
+  color: white;
+  border-bottom: none;
+  font-size: 4em;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+section.lead h2 {
+  color: var(--seu-yellow);
+  border-left: none;
+  font-size: 2.5em;
+  margin-top: 0;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+section.lead p {
+  font-size: 1.5em;
+  max-width: 800px;
+  margin: 30px auto;
+  opacity: 0.9;
+}
+
+/* 目录页 */
+section.toc {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+section.toc h1 {
+  color: var(--seu-blue);
+  border-bottom-color: var(--seu-orange);
+}
+
+section.toc ul {
+  columns: 2;
+  column-gap: 60px;
+}
+
+section.toc li {
+  break-inside: avoid;
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: white;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px var(--shadow-color);
+}
+
+/* 内容页增强 */
+section.content {
+  background-color: white;
+}
+
+section.content::before {
+  background-image: var(--pattern-liuchaosong);
+  opacity: 0.03;
+  width: 400px;
+  height: 400px;
+}
+
+/* 感谢页 */
+section.thanks {
+  text-align: center;
+  background: linear-gradient(135deg, var(--seu-yellow-light) 0%, var(--seu-green-light) 100%);
+}
+
+section.thanks h1 {
+  color: var(--seu-green-dark);
+  border-bottom: none;
+}
+
+section.thanks p {
+  font-size: 1.3em;
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+/* ===== 分栏布局 ===== */
+.columns {
+  display: flex;
+  gap: 50px;
+  margin: 35px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.column {
+  flex: 1;
+  background-color: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+/* ===== 页码样式 ===== */
+section::after {
+  content: attr(data-marpit-pagination) ' / ' attr(data-marpit-pagination-total);
+  position: fixed;
+  bottom: 15px;
+  right: 30px;
+  font-size: 16px;
+  color: var(--seu-green);
+  background-color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 2px solid var(--seu-yellow);
+  font-weight: bold;
+  z-index: 1000;
+  box-shadow: 0 2px 6px var(--shadow-color);
+}
+
+/* ===== 打印样式 ===== */
+@media print {
+  section {
+    background-color: white !important;
+    background-image: none !important;
+  }
+  
+  section::before {
+    display: none;
+  }
+  
+  header, footer {
+    display: none !important;
+  }
+  
+  section::after {
+    color: black;
+    border: 1px solid #ccc;
+    background-color: white;
+  }
+  
+  a {
+    color: black;
+    border-bottom: 1px solid #ccc;
+  }
+}
+
+/* ===== 响应式调整 ===== */
+@media (max-width: 1024px) {
+  :root {
+    --content-padding: 30px;
+    --header-height: 60px;
+  }
+  
+  h1 {
+    font-size: 2.2em;
+  }
+  
+  h2 {
+    font-size: 1.7em;
+  }
+  
+  .columns {
+    flex-direction: column;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    font-size: 24px;
+    --content-padding: 20px;
+  }
+  
+  header, footer {
+    padding: 0 15px;
+  }
+  
+  .header-title {
+    font-size: 16px;
+  }
+  
+  section.toc ul {
+    columns: 1;
+  }
+}
